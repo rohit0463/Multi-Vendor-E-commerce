@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghost Customer | The Modern Multi-Vendor Marketplace</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <aside class="announcement-bar" aria-label="Special Offers">
+    <div class="container announcement-inner">
+      <span><i class="fa-solid fa-bolt text-accent"></i> Welcome to <strong>Ghost Customer</strong> — The Next-Gen Multi-Vendor Marketplace</span>
+      <div class="announcement-links">
+        <span><i class="fa-solid fa-truck-fast"></i> Free express shipping on orders over ₹999</span>
+        <span class="badge-promo">Use Code: <strong>GHOST10</strong> for 10% OFF</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar-wrapper sticky-nav">
+    <div class="container navbar-container">
+      <!-- Logo -->
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-ghost"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-ghost">Ghost</span>
+          <span class="logo-customer">Customer</span>
+        </div>
+      </a>
+
+      <!-- Search Bar with Live Suggestions -->
+      <div class="nav-search-bar">
+        <form id="navSearchForm" action="products.html" method="GET">
+          <div class="search-input-group">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="globalSearchInput" name="search" placeholder="Search 50,000+ products, categories, or brands..." autocomplete="off">
+            <button type="submit" class="search-btn" aria-label="Submit search">
+              <span>Search</span>
+            </button>
+          </div>
+        </form>
+        <div id="searchSuggestions" class="search-dropdown hidden"></div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="vendors.html" class="nav-link">Vendors</a></li>
+          <li class="has-dropdown">
+            <a href="products.html" class="nav-link">Categories <i class="fa-solid fa-chevron-down nav-caret"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="products.html?category=Electronics"><i class="fa-solid fa-laptop"></i> Electronics</a></li>
+              <li><a href="products.html?category=Fashion"><i class="fa-solid fa-shirt"></i> Fashion</a></li>
+              <li><a href="products.html?category=Home & Living"><i class="fa-solid fa-couch"></i> Home & Living</a></li>
+              <li><a href="products.html?category=Beauty"><i class="fa-solid fa-wand-magic-sparkles"></i> Beauty</a></li>
+              <li><a href="products.html?category=Sports"><i class="fa-solid fa-dumbbell"></i> Sports & Fitness</a></li>
+              <li><a href="products.html?category=Books"><i class="fa-solid fa-book-open"></i> Books & Stationery</a></li>
+              <li><a href="products.html?category=Grocery"><i class="fa-solid fa-leaf"></i> Organic Grocery</a></li>
+              <li><a href="products.html?category=Accessories"><i class="fa-solid fa-glasses"></i> Accessories</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Nav User Actions -->
+      <div class="nav-actions">
+        <!-- Wishlist -->
+        <a href="products.html?wishlist=true" class="nav-action-btn" title="Wishlist" aria-label="View wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-badge wishlist-count">0</span>
+        </a>
+
+        <!-- Cart -->
+        <a href="cart.html" class="nav-action-btn cart-btn-badge" title="Cart" aria-label="View shopping cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-badge cart-count" id="navCartCount">0</span>
+        </a>
+
+        <!-- Auth Button -->
+        <div class="auth-action-box" id="authNavContainer">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
+
+        <!-- Become a Seller Button -->
+        <a href="register.html?role=seller" class="btn btn-seller btn-sm">
+          <i class="fa-solid fa-store"></i>
+          <span>Become a Seller</span>
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+        <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+      </a>
+      <button class="drawer-close" id="drawerClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body">
+      <ul class="drawer-links">
+        <li><a href="index.html" class="drawer-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="products.html" class="drawer-link"><i class="fa-solid fa-boxes-stacked"></i> All Products</a></li>
+        <li><a href="vendors.html" class="drawer-link"><i class="fa-solid fa-shop"></i> Vendor Directory</a></li>
+        <li><a href="cart.html" class="drawer-link"><i class="fa-solid fa-cart-shopping"></i> Shopping Cart (<span class="cart-count">0</span>)</a></li>
+        <li><a href="login.html" class="drawer-link"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</a></li>
+        <li><a href="seller-dashboard.html" class="drawer-link"><i class="fa-solid fa-chart-line"></i> Seller Dashboard</a></li>
+      </ul>
+      <div class="drawer-cta">
+        <a href="register.html?role=seller" class="btn btn-primary btn-block"><i class="fa-solid fa-store"></i> Become a Seller</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>NEXT-GEN MULTI-VENDOR COMMERCE</span>
+          </div>
+          <h1 class="hero-title">
+            Everything You Want. <br>
+            <span class="gradient-text">From Sellers You Trust.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Discover thousands of curated products from independent verified sellers and premier boutique brands — unified into one seamless, ultra-fast marketplace.
+          </p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn btn-primary btn-lg pulse-hover">
+              <i class="fa-solid fa-bag-shopping"></i> Shop Now
+            </a>
+            <a href="register.html?role=seller" class="btn btn-glass btn-lg">
+              <i class="fa-solid fa-store"></i> Become a Seller
+            </a>
+          </div>
+          <!-- Hero Trust Metrics -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number">50k+</div>
+              <div class="stat-label">Curated Products</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-number">1,200+</div>
+              <div class="stat-label">Verified Sellers</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-number">99.8%</div>
+              <div class="stat-label">Positive Feedback</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase -->
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <div class="hero-main-card">
+              <div class="hero-card-header">
+                <span class="seller-tag"><i class="fa-solid fa-shield-check"></i> Featured Seller: TechNova</span>
+                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+              </div>
+              <div class="hero-card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80" alt="TechNova Apex Wireless ANC Headphones" class="hero-product-img">
+                <span class="discount-floating-pill">-25% OFF</span>
+              </div>
+              <div class="hero-card-details">
+                <div class="product-category-chip">Electronics</div>
+                <h3 class="hero-card-title">Apex Wireless Studio Pro ANC</h3>
+                <div class="hero-card-price-row">
+                  <div>
+                    <span class="hero-price">₹4,499</span>
+                    <span class="hero-original-price">₹5,999</span>
+                  </div>
+                  <a href="product-details.html?id=p1" class="btn-circle-add" title="View Product" aria-label="View product details">
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <!-- Floating badge overlays -->
+            <div class="floating-badge badge-top-right">
+              <div class="badge-icon"><i class="fa-solid fa-truck-fast"></i></div>
+              <div class="badge-text">
+                <strong>Express Delivery</strong>
+                <span>Guaranteed in 24-48 hrs</span>
+              </div>
+            </div>
+            <div class="floating-badge badge-bottom-left">
+              <div class="badge-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div class="badge-text">
+                <strong>Buyer Shield</strong>
+                <span>100% Secure Checkout</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section categories-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">EXPLORE CATEGORIES</div>
+          <h2 class="section-title">Shop by Specialty</h2>
+          <p class="section-subtitle">Handpicked inventory straight from vetted independent brand creators.</p>
+        </div>
+
+        <div class="categories-grid" id="homepageCategories">
+          <!-- 8 Categories -->
+          <a href="products.html?category=Electronics" class="category-card">
+            <div class="category-icon-wrap icon-blue">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h3 class="category-name">Electronics</h3>
+            <span class="category-count">1,420+ Items</span>
+            <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a href="products.html?category=Fashion" class="category-card">
+            <div class="category-icon-wrap icon-purple">
+              <i class="fa-solid fa-shirt"></i>
+            </div>
+            <h3 class="category-name">Fashion</h3>
+            <span class="category-count">3,850+ Items</span>
+            <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a href="products.html?category=Home & Living" class="category-card">
+            <div class="category-icon-wrap icon-emerald">
+              <i class="fa-solid fa-couch"></i>
+            </div>
+            <h3 class="category-name">Home & Living</h3>
+            <span class="category-count">960+ Items</span>
+            <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a href="products.html?category=Beauty" class="category-card">
+            <div class="category-icon-wrap icon-rose">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3 class="category-name">Beauty</h3>
+            <span class="category-count">1,120+ Items</span>
+            <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a href="products.html?category=Sports" class="category-card">
+            <div class="category-icon-wrap icon-amber">
+              <i class="fa-solid fa-dumbbell"></i>
+            </div>
+            <h3 class="category-name">Sports</h3>
+            <span class="category-count">640+ Items</span>
+            <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a href="products.html?category=Books" class="category-card">
+            <div class="category-icon-wrap icon-cyan">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <h3 class="category-name">Books</h3>
+            <span class="category-count">2,300+ Items</span>
+            <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a href="products.html?category=Grocery" class="category-card">
+            <div class="category-icon-wrap icon-lime">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h3 class="category-name">Grocery</h3>
+            <span class="category-count">580+ Items</span>
+            <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a href="products.html?category=Accessories" class="category-card">
+            <div class="category-icon-wrap icon-indigo">
+              <i class="fa-solid fa-glasses"></i>
+            </div>
+            <h3 class="category-name">Accessories</h3>
+            <span class="category-count">1,890+ Items</span>
+            <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="section featured-products-section">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <div class="section-badge">TRENDING ON GHOST CUSTOMER</div>
+            <h2 class="section-title">Featured Marketplace Picks</h2>
+            <p class="section-subtitle">Top rated releases with direct vendor dispatch and verified reviews.</p>
+          </div>
+          <a href="products.html" class="btn btn-outline">View All Products <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Products Grid Populated via JS -->
+        <div class="product-grid" id="homepageFeaturedProducts">
+          <!-- Rendered dynamically from script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Vendors Section -->
+    <section class="section popular-vendors-section">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <div class="section-badge">VERIFIED MERCHANTS</div>
+            <h2 class="section-title">Popular Independent Vendors</h2>
+            <p class="section-subtitle">Shop directly from official brand stores with dedicated customer support.</p>
+          </div>
+          <a href="vendors.html" class="btn btn-outline">Explore All Stores <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Vendor Cards Grid Populated via JS -->
+        <div class="vendors-grid" id="homepagePopularVendors">
+          <!-- Rendered dynamically from script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Ghost Customer Section -->
+    <section class="section why-us-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-badge">MARKETPLACE EXCELLENCE</div>
+          <h2 class="section-title">Why Buy & Sell on Ghost Customer?</h2>
+          <p class="section-subtitle">Built from the ground up for trust, transparent commerce, and exceptional speed.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-badge-check"></i>
+            </div>
+            <h3 class="feature-title">Verified Sellers</h3>
+            <p class="feature-text">Every vendor undergoes strict merchant verification, KYC compliance, and catalog authenticity vetting.</p>
+            <div class="feature-highlight">100% Genuine Guarantee</div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="feature-title">Secure Payments</h3>
+            <p class="feature-text">Zero fraud tolerance. Multi-rail payment gateways supporting Cards, UPI, NetBanking, and escrow protection.</p>
+            <div class="feature-highlight">256-Bit SSL Encrypted</div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-truck-bolt"></i>
+            </div>
+            <h3 class="feature-title">Fast Delivery</h3>
+            <p class="feature-text">Integrated tier-1 logistics partners providing real-time tracking, live pin-code routing, and quick fulfillment.</p>
+            <div class="feature-highlight">Average 48h Dispatch</div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-shield-heart"></i>
+            </div>
+            <h3 class="feature-title">Customer Protection</h3>
+            <p class="feature-text">7-day hassle-free returns, direct seller dispute resolution, and automated refund processing on every order.</p>
+            <div class="feature-highlight">GhostShield Assurance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-banner-section">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-glow"></div>
+          <div class="cta-content">
+            <div class="cta-badge"><i class="fa-solid fa-rocket"></i> SELLER PARTNERSHIP</div>
+            <h2 class="cta-title">Start Selling With Ghost Customer</h2>
+            <p class="cta-text">Turn your products into a thriving digital business. Create your branded storefront, reach thousands of high-intent buyers, and enjoy low commission rates with automated payouts.</p>
+            <div class="cta-perks">
+              <span><i class="fa-solid fa-check text-success"></i> 0% Listing Fee for 90 Days</span>
+              <span><i class="fa-solid fa-check text-success"></i> Next-Day Automated Settlements</span>
+              <span><i class="fa-solid fa-check text-success"></i> Dedicated Seller Success Manager</span>
+            </div>
+            <div class="cta-actions">
+              <a href="register.html?role=seller" class="btn btn-primary btn-lg">
+                <i class="fa-solid fa-store"></i> Open Your Store Today
+              </a>
+              <a href="seller-dashboard.html" class="btn btn-glass btn-lg">
+                <i class="fa-solid fa-chart-pie"></i> Explore Seller Portal
+              </a>
+            </div>
+          </div>
+          <div class="cta-illustration">
+            <div class="cta-mini-dashboard">
+              <div class="mini-dash-header">
+                <div class="dots"><span></span><span></span><span></span></div>
+                <span class="mini-dash-title">Seller Hub Analytics</span>
+              </div>
+              <div class="mini-dash-metric">
+                <span class="metric-label">This Month Revenue</span>
+                <span class="metric-val">₹2,84,500</span>
+                <span class="metric-growth"><i class="fa-solid fa-arrow-trend-up"></i> +28.4%</span>
+              </div>
+              <div class="mini-dash-bars">
+                <div class="bar-col" style="--height: 40%"></div>
+                <div class="bar-col" style="--height: 65%"></div>
+                <div class="bar-col" style="--height: 50%"></div>
+                <div class="bar-col" style="--height: 85%"></div>
+                <div class="bar-col active-bar" style="--height: 100%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Comprehensive Footer -->
+  <footer class="footer-wrapper">
+    <div class="container footer-top">
+      <!-- Newsletter Row -->
+      <div class="newsletter-card">
+        <div class="newsletter-content">
+          <div class="newsletter-icon"><i class="fa-solid fa-paper-plane"></i></div>
+          <div>
+            <h3 class="newsletter-title">Subscribe to The Ghost Insider</h3>
+            <p class="newsletter-text">Receive exclusive vendor drops, weekly flash deals, and curated marketplace trends.</p>
+          </div>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); window.ghostApp.showToast('Thank you for subscribing! Check your inbox soon.', 'success'); this.reset();">
+          <input type="email" placeholder="Enter your work or personal email..." required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+
+      <!-- Footer Columns -->
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <a href="index.html" class="brand-logo footer-logo">
+            <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+            <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+          </a>
+          <p class="footer-bio">
+            Ghost Customer is the modern multi-vendor marketplace connecting passionate independent merchants with conscious shoppers worldwide.
+          </p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Marketplace</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="vendors.html">Vendor Directory</a></li>
+            <li><a href="products.html?featured=true">Featured Collections</a></li>
+            <li><a href="products.html?category=Electronics">Electronics & Gear</a></li>
+            <li><a href="products.html?category=Fashion">Apparel & Footwear</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Seller Hub</h4>
+          <ul class="footer-links">
+            <li><a href="register.html?role=seller">Become a Seller</a></li>
+            <li><a href="seller-dashboard.html">Seller Dashboard</a></li>
+            <li><a href="seller-products.html">Manage Products</a></li>
+            <li><a href="seller-orders.html">Order Fulfillment</a></li>
+            <li><a href="seller-profile.html">Store Customization</a></li>
+            <li><a href="#">Commission & Fees</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center / FAQ</a></li>
+            <li><a href="#">Track Order Status</a></li>
+            <li><a href="#">Returns & Refund Policy</a></li>
+            <li><a href="#">Shipping Rates & Pincodes</a></li>
+            <li><a href="#">Buyer Protection</a></li>
+            <li><a href="#">Report a Merchant</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Legal & Security</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Seller Agreement</a></li>
+            <li><a href="#">Security & Compliance</a></li>
+            <li><a href="#">Cookie Preferences</a></li>
+            <li><a href="login.html">Demo Portal Login</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">
+          &copy; 2026 Ghost Customer Inc. Crafted for modern multi-vendor commerce. All rights reserved.
+        </p>
+        <div class="payment-badges">
+          <span class="pay-pill"><i class="fa-brands fa-cc-visa"></i> Visa</span>
+          <span class="pay-pill"><i class="fa-brands fa-cc-mastercard"></i> Mastercard</span>
+          <span class="pay-pill"><i class="fa-solid fa-mobile-screen"></i> UPI</span>
+          <span class="pay-pill"><i class="fa-solid fa-money-bill-wave"></i> COD</span>
+          <span class="pay-pill"><i class="fa-solid fa-shield-check"></i> SSL Secure</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Main JavaScript File & AI Concierge -->
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

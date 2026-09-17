@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Directory | Ghost Customer Marketplace</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <aside class="announcement-bar">
+    <div class="container announcement-inner">
+      <span><i class="fa-solid fa-store text-accent"></i> Verified Independent Brand Outlets & Direct Artisans</span>
+      <div class="announcement-links">
+        <span><i class="fa-solid fa-handshake"></i> Are you a creator? <a href="register.html?role=seller" class="text-accent underline">Apply to sell today</a></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar-wrapper sticky-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+        <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+      </a>
+
+      <div class="nav-search-bar">
+        <form id="navSearchForm" action="products.html" method="GET">
+          <div class="search-input-group">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="globalSearchInput" name="search" placeholder="Search 50,000+ products, categories, or brands..." autocomplete="off">
+            <button type="submit" class="search-btn" aria-label="Submit search">
+              <span>Search</span>
+            </button>
+          </div>
+        </form>
+        <div id="searchSuggestions" class="search-dropdown hidden"></div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="vendors.html" class="nav-link active">Vendors</a></li>
+          <li class="has-dropdown">
+            <a href="products.html" class="nav-link">Categories <i class="fa-solid fa-chevron-down nav-caret"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="products.html?category=Electronics"><i class="fa-solid fa-laptop"></i> Electronics</a></li>
+              <li><a href="products.html?category=Fashion"><i class="fa-solid fa-shirt"></i> Fashion</a></li>
+              <li><a href="products.html?category=Home & Living"><i class="fa-solid fa-couch"></i> Home & Living</a></li>
+              <li><a href="products.html?category=Beauty"><i class="fa-solid fa-wand-magic-sparkles"></i> Beauty</a></li>
+              <li><a href="products.html?category=Sports"><i class="fa-solid fa-dumbbell"></i> Sports & Fitness</a></li>
+              <li><a href="products.html?category=Books"><i class="fa-solid fa-book-open"></i> Books & Stationery</a></li>
+              <li><a href="products.html?category=Grocery"><i class="fa-solid fa-leaf"></i> Organic Grocery</a></li>
+              <li><a href="products.html?category=Accessories"><i class="fa-solid fa-glasses"></i> Accessories</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="products.html?wishlist=true" class="nav-action-btn" title="Wishlist" aria-label="View wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-badge wishlist-count">0</span>
+        </a>
+        <a href="cart.html" class="nav-action-btn cart-btn-badge" title="Cart" aria-label="View shopping cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-badge cart-count" id="navCartCount">0</span>
+        </a>
+        <div class="auth-action-box" id="authNavContainer">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
+        <a href="register.html?role=seller" class="btn btn-seller btn-sm">
+          <i class="fa-solid fa-store"></i>
+          <span>Become a Seller</span>
+        </a>
+        <button class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+        <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+      </a>
+      <button class="drawer-close" id="drawerClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body">
+      <ul class="drawer-links">
+        <li><a href="index.html" class="drawer-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="products.html" class="drawer-link"><i class="fa-solid fa-boxes-stacked"></i> All Products</a></li>
+        <li><a href="vendors.html" class="drawer-link active"><i class="fa-solid fa-shop"></i> Vendor Directory</a></li>
+        <li><a href="cart.html" class="drawer-link"><i class="fa-solid fa-cart-shopping"></i> Shopping Cart (<span class="cart-count">0</span>)</a></li>
+        <li><a href="login.html" class="drawer-link"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</a></li>
+        <li><a href="seller-dashboard.html" class="drawer-link"><i class="fa-solid fa-chart-line"></i> Seller Dashboard</a></li>
+      </ul>
+      <div class="drawer-cta">
+        <a href="register.html?role=seller" class="btn btn-primary btn-block"><i class="fa-solid fa-store"></i> Become a Seller</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="vendors-page-wrapper">
+    <!-- Header Hero -->
+    <section class="page-breadcrumbs-section">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right separator"></i>
+          <span class="current">Vendor Marketplace</span>
+        </nav>
+        <div class="catalog-header-row">
+          <div>
+            <h1 class="page-title">Verified Brand Partners & Stores</h1>
+            <p class="page-subtitle">Shop directly from independent brands, boutique designers, and authentic manufacturers.</p>
+          </div>
+          <div class="catalog-stats-badge">
+            <i class="fa-solid fa-shield-check text-accent"></i> 100% KYC Verified
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vendor Filters & Search Bar -->
+    <section class="section vendor-directory-section">
+      <div class="container">
+        <div class="vendor-search-filter-bar">
+          <div class="vendor-search-input-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="vendorSearchInput" placeholder="Search by store name, specialty, or location...">
+          </div>
+          <div class="vendor-category-pills" id="vendorCategoryPills">
+            <button class="pill-filter-btn active" data-category="all">All Specialties</button>
+            <button class="pill-filter-btn" data-category="Electronics">Electronics</button>
+            <button class="pill-filter-btn" data-category="Fashion">Fashion</button>
+            <button class="pill-filter-btn" data-category="Home & Living">Home & Living</button>
+            <button class="pill-filter-btn" data-category="Beauty">Beauty</button>
+            <button class="pill-filter-btn" data-category="Sports">Sports</button>
+            <button class="pill-filter-btn" data-category="Books">Books</button>
+          </div>
+        </div>
+
+        <!-- Vendor Cards Grid populated in JS -->
+        <div class="vendors-directory-grid" id="vendorsDirectoryGrid">
+          <!-- Injected via script.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state-box hidden" id="noVendorsFound">
+          <div class="empty-state-icon"><i class="fa-solid fa-shop-slash"></i></div>
+          <h3>No stores match your search</h3>
+          <p>Try searching for a different keyword or category specialty.</p>
+          <button class="btn btn-outline" onclick="document.getElementById('vendorSearchInput').value=''; window.ghostApp.filterVendors('all');">Reset Search</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner Banner -->
+    <section class="section partner-banner-section">
+      <div class="container">
+        <div class="partner-cta-card">
+          <div class="partner-cta-info">
+            <span class="badge-accent"><i class="fa-solid fa-star"></i> Merchant Program</span>
+            <h2>Are You an Independent Seller or Brand?</h2>
+            <p>Join over 1,200+ top creators scaling their business on Ghost Customer. Enjoy next-day payouts, zero listing fees, and direct customer engagement.</p>
+            <a href="register.html?role=seller" class="btn btn-primary btn-lg"><i class="fa-solid fa-store"></i> Register Your Store Now</a>
+          </div>
+          <div class="partner-perks-list">
+            <div class="partner-perk"><i class="fa-solid fa-chart-line"></i> Comprehensive Analytics & Insights</div>
+            <div class="partner-perk"><i class="fa-solid fa-truck"></i> Integrated Express Courier Network</div>
+            <div class="partner-perk"><i class="fa-solid fa-shield-check"></i> Escrow Secured Automated Payouts</div>
+            <div class="partner-perk"><i class="fa-solid fa-headset"></i> 24/7 Priority Merchant Support</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Comprehensive Footer -->
+  <footer class="footer-wrapper">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <a href="index.html" class="brand-logo footer-logo">
+            <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+            <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+          </a>
+          <p class="footer-bio">The modern multi-vendor marketplace connecting passionate independent merchants with conscious shoppers worldwide.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Marketplace</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="vendors.html">Vendor Directory</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Seller Hub</h4>
+          <ul class="footer-links">
+            <li><a href="register.html?role=seller">Become a Seller</a></li>
+            <li><a href="seller-dashboard.html">Seller Dashboard</a></li>
+            <li><a href="seller-products.html">Manage Products</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Merchant Rules</a></li>
+            <li><a href="#">Dispute Center</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">&copy; 2026 Ghost Customer Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+  <script src="js/ai-assistant.js"></script>
+</body>
+</html>

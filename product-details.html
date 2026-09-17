@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Ghost Customer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <aside class="announcement-bar">
+    <div class="container announcement-inner">
+      <span><i class="fa-solid fa-truck-fast text-accent"></i> Free Shipping on orders over ₹999</span>
+      <div class="announcement-links">
+        <span><i class="fa-solid fa-shield-halved"></i> 7 Days Replacement & Refund Guarantee</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar-wrapper sticky-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+        <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+      </a>
+
+      <div class="nav-search-bar">
+        <form id="navSearchForm" action="products.html" method="GET">
+          <div class="search-input-group">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="globalSearchInput" name="search" placeholder="Search 50,000+ products, categories, or brands..." autocomplete="off">
+            <button type="submit" class="search-btn" aria-label="Submit search">
+              <span>Search</span>
+            </button>
+          </div>
+        </form>
+        <div id="searchSuggestions" class="search-dropdown hidden"></div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link active">Products</a></li>
+          <li><a href="vendors.html" class="nav-link">Vendors</a></li>
+          <li class="has-dropdown">
+            <a href="products.html" class="nav-link">Categories <i class="fa-solid fa-chevron-down nav-caret"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="products.html?category=Electronics"><i class="fa-solid fa-laptop"></i> Electronics</a></li>
+              <li><a href="products.html?category=Fashion"><i class="fa-solid fa-shirt"></i> Fashion</a></li>
+              <li><a href="products.html?category=Home & Living"><i class="fa-solid fa-couch"></i> Home & Living</a></li>
+              <li><a href="products.html?category=Beauty"><i class="fa-solid fa-wand-magic-sparkles"></i> Beauty</a></li>
+              <li><a href="products.html?category=Sports"><i class="fa-solid fa-dumbbell"></i> Sports & Fitness</a></li>
+              <li><a href="products.html?category=Books"><i class="fa-solid fa-book-open"></i> Books & Stationery</a></li>
+              <li><a href="products.html?category=Grocery"><i class="fa-solid fa-leaf"></i> Organic Grocery</a></li>
+              <li><a href="products.html?category=Accessories"><i class="fa-solid fa-glasses"></i> Accessories</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="products.html?wishlist=true" class="nav-action-btn" title="Wishlist" aria-label="View wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-badge wishlist-count">0</span>
+        </a>
+        <a href="cart.html" class="nav-action-btn cart-btn-badge" title="Cart" aria-label="View shopping cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-badge cart-count" id="navCartCount">0</span>
+        </a>
+        <div class="auth-action-box" id="authNavContainer">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
+        <a href="register.html?role=seller" class="btn btn-seller btn-sm">
+          <i class="fa-solid fa-store"></i>
+          <span>Become a Seller</span>
+        </a>
+        <button class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+        <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+      </a>
+      <button class="drawer-close" id="drawerClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body">
+      <ul class="drawer-links">
+        <li><a href="index.html" class="drawer-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="products.html" class="drawer-link active"><i class="fa-solid fa-boxes-stacked"></i> All Products</a></li>
+        <li><a href="vendors.html" class="drawer-link"><i class="fa-solid fa-shop"></i> Vendor Directory</a></li>
+        <li><a href="cart.html" class="drawer-link"><i class="fa-solid fa-cart-shopping"></i> Shopping Cart (<span class="cart-count">0</span>)</a></li>
+        <li><a href="login.html" class="drawer-link"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</a></li>
+        <li><a href="seller-dashboard.html" class="drawer-link"><i class="fa-solid fa-chart-line"></i> Seller Dashboard</a></li>
+      </ul>
+      <div class="drawer-cta">
+        <a href="register.html?role=seller" class="btn btn-primary btn-block"><i class="fa-solid fa-store"></i> Become a Seller</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="product-details-page">
+    <!-- Breadcrumbs -->
+    <div class="page-breadcrumbs-section">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right separator"></i>
+          <a href="products.html">Products</a>
+          <i class="fa-solid fa-chevron-right separator"></i>
+          <span id="detailBreadcrumbCategory">Electronics</span>
+          <i class="fa-solid fa-chevron-right separator"></i>
+          <span class="current" id="detailBreadcrumbTitle">Product Details</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Product Showcase Section -->
+    <section class="section product-showcase-section">
+      <div class="container">
+        <div class="product-details-grid" id="productDetailsContent">
+          <!-- Left Column: Gallery -->
+          <div class="product-gallery-card">
+            <div class="gallery-main-view">
+              <img id="detailMainImage" src="" alt="Product Showcase" class="detail-hero-img">
+              <span class="discount-floating-pill" id="detailDiscountBadge">-25% OFF</span>
+              <button class="wishlist-float-btn" id="detailWishlistBtn" title="Add to wishlist" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <!-- Thumbnails Row -->
+            <div class="gallery-thumbs-row" id="detailThumbsRow">
+              <!-- Dynamically populated in script.js -->
+            </div>
+          </div>
+
+          <!-- Right Column: Info & Buy Box -->
+          <div class="product-info-column">
+            <!-- Vendor & Category pill -->
+            <div class="product-meta-tags">
+              <span class="chip-category" id="detailCategory">Electronics</span>
+              <span class="chip-verified"><i class="fa-solid fa-shield-check"></i> Verified Merchant</span>
+              <span class="chip-stock in-stock" id="detailStockStatus">In Stock</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="product-headline" id="detailTitle">Loading Product Details...</h1>
+
+            <!-- Rating & Reviews Counter -->
+            <div class="product-rating-row">
+              <div class="star-rating-pill">
+                <span class="rating-num" id="detailRating">4.8</span>
+                <div class="stars" id="detailStarContainer">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+              </div>
+              <a href="#reviewsSection" class="reviews-count-link">
+                <span id="detailReviewCount">284</span> customer ratings
+              </a>
+              <span class="meta-divider">•</span>
+              <span class="orders-count-text"><i class="fa-solid fa-bag-shopping"></i> 1,400+ sold</span>
+            </div>
+
+            <!-- Price Block -->
+            <div class="product-price-box">
+              <div class="price-figures">
+                <span class="price-current" id="detailPrice">₹4,499</span>
+                <span class="price-original" id="detailOriginalPrice">₹5,999</span>
+                <span class="price-savings" id="detailSavings">You save ₹1,500</span>
+              </div>
+              <div class="tax-info-text">Inclusive of all taxes • Direct vendor invoicing</div>
+            </div>
+
+            <!-- Short Description -->
+            <p class="product-short-desc" id="detailShortDesc">
+              Premium grade craftsmanship with active noise cancellation, low-latency audio transmission, and 40-hour ultra battery backup.
+            </p>
+
+            <!-- Quantity & CTA Actions -->
+            <div class="purchase-actions-box">
+              <div class="quantity-picker">
+                <label for="detailQuantityInput">Quantity</label>
+                <div class="quantity-stepper">
+                  <button type="button" class="stepper-btn" id="qtyMinusBtn" aria-label="Decrease quantity"><i class="fa-solid fa-minus"></i></button>
+                  <input type="number" id="detailQuantityInput" value="1" min="1" max="10" readonly>
+                  <button type="button" class="stepper-btn" id="qtyPlusBtn" aria-label="Increase quantity"><i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+
+              <div class="cart-cta-row">
+                <button type="button" class="btn btn-primary btn-lg" id="detailAddToCartBtn">
+                  <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                </button>
+                <button type="button" class="btn btn-accent btn-lg" id="detailBuyNowBtn">
+                  <i class="fa-solid fa-bolt"></i> Buy Now
+                </button>
+              </div>
+            </div>
+
+            <!-- Seller Box -->
+            <div class="product-seller-card">
+              <div class="seller-card-avatar" id="detailSellerAvatar">TN</div>
+              <div class="seller-card-info">
+                <div class="seller-card-name-row">
+                  <h4 class="seller-card-name" id="detailSellerName">TechNova Store</h4>
+                  <span class="verified-tick" title="Verified Independent Brand"><i class="fa-solid fa-circle-check"></i></span>
+                </div>
+                <div class="seller-card-stats">
+                  <span><i class="fa-solid fa-star text-warning"></i> 4.9 Rating</span>
+                  <span><i class="fa-solid fa-box"></i> 84 Products</span>
+                  <span id="detailSellerLocation"><i class="fa-solid fa-location-dot"></i> Bangalore, IN</span>
+                </div>
+              </div>
+              <a href="#" class="btn btn-outline btn-sm" id="detailVisitSellerBtn">
+                Visit Store <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <!-- Delivery & Pincode Checker -->
+            <div class="delivery-pincode-card">
+              <div class="pincode-header">
+                <i class="fa-solid fa-truck-fast"></i>
+                <div>
+                  <strong>Delivery Availability</strong>
+                  <p>Enter your postal code to calculate exact delivery timeline</p>
+                </div>
+              </div>
+              <form class="pincode-input-row" id="pincodeCheckForm" onsubmit="event.preventDefault(); window.ghostApp.checkPincode();">
+                <input type="text" id="pincodeInput" placeholder="Enter 6-digit PIN code (e.g. 560001)" maxlength="6" pattern="\d{6}" required>
+                <button type="submit" class="btn btn-outline btn-sm">Check</button>
+              </form>
+              <div id="pincodeResult" class="pincode-result-msg hidden"></div>
+            </div>
+
+            <!-- Value Props Checklist -->
+            <div class="product-trust-list">
+              <div class="trust-item"><i class="fa-solid fa-rotate-left"></i> 7-Day Easy Return & Replacement</div>
+              <div class="trust-item"><i class="fa-solid fa-shield-check"></i> 1 Year Direct Manufacturer Warranty</div>
+              <div class="trust-item"><i class="fa-solid fa-money-bill-transfer"></i> Cash on Delivery Eligible</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep-Dive Tabs Section (Description, Specs, Reviews) -->
+    <section class="section product-tabs-section" id="reviewsSection">
+      <div class="container">
+        <div class="tabs-container">
+          <div class="tabs-nav" role="tablist">
+            <button class="tab-btn active" data-tab="tab-desc" role="tab">Product Description</button>
+            <button class="tab-btn" data-tab="tab-specs" role="tab">Specifications</button>
+            <button class="tab-btn" data-tab="tab-reviews" role="tab">Customer Reviews (<span id="tabReviewCount">284</span>)</button>
+          </div>
+
+          <div class="tab-panels">
+            <!-- Tab 1: Description -->
+            <div class="tab-panel active" id="tab-desc" role="tabpanel">
+              <div class="tab-prose" id="detailLongDesc">
+                <h3>Designed for Perfection</h3>
+                <p>Engineered by leading audio specialists, this device bridges studio-level acoustic precision with all-day ergonomic comfort. Equipped with custom tuned neodymium dynamic drivers, every beat delivers deep, distortion-free sub-bass and crystalline high frequencies.</p>
+                <div class="feature-bullets-grid">
+                  <div class="bullet-card">
+                    <i class="fa-solid fa-wave-square"></i>
+                    <h4>Hybrid Active Noise Cancelling</h4>
+                    <p>Dual inward and outward-facing microphones suppress up to 38dB of ambient environmental noise.</p>
+                  </div>
+                  <div class="bullet-card">
+                    <i class="fa-solid fa-battery-three-quarters"></i>
+                    <h4>Extended 40-Hour Playtime</h4>
+                    <p>High-efficiency lithium polymer cell keeps playback running for days on a single Type-C fast charge.</p>
+                  </div>
+                  <div class="bullet-card">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <h4>Ultra-Clear Environmental Calls</h4>
+                    <p>Advanced DSP beamforming isolates your voice even in bustling urban commuter trains and outdoor winds.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Specifications -->
+            <div class="tab-panel" id="tab-specs" role="tabpanel">
+              <table class="specs-table" id="detailSpecsTable">
+                <tbody>
+                  <tr><th>Model Name</th><td id="specModel">Apex Wireless Studio Pro</td></tr>
+                  <tr><th>Brand / Seller</th><td id="specBrand">TechNova Store</td></tr>
+                  <tr><th>Category</th><td id="specCategory">Electronics & Audio</td></tr>
+                  <tr><th>Connectivity</th><td id="specConnectivity">Bluetooth 5.3 + 3.5mm Aux</td></tr>
+                  <tr><th>Battery Life</th><td id="specBattery">40 Hours (ANC Off) / 30 Hours (ANC On)</td></tr>
+                  <tr><th>Warranty</th><td id="specWarranty">12 Months Brand Warranty</td></tr>
+                  <tr><th>Country of Origin</th><td>India</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Tab 3: Reviews -->
+            <div class="tab-panel" id="tab-reviews" role="tabpanel">
+              <div class="reviews-layout">
+                <!-- Left: Rating Summary -->
+                <div class="reviews-summary-card">
+                  <div class="score-giant" id="reviewsSummaryScore">4.8</div>
+                  <div class="score-stars text-warning" id="reviewsSummaryStars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                  </div>
+                  <div class="score-total">Based on 284 verified purchases</div>
+
+                  <div class="rating-breakdown-bars">
+                    <div class="bar-row">
+                      <span>5 Star</span>
+                      <div class="progress-track"><div class="progress-fill" style="width: 82%"></div></div>
+                      <span>82%</span>
+                    </div>
+                    <div class="bar-row">
+                      <span>4 Star</span>
+                      <div class="progress-track"><div class="progress-fill" style="width: 12%"></div></div>
+                      <span>12%</span>
+                    </div>
+                    <div class="bar-row">
+                      <span>3 Star</span>
+                      <div class="progress-track"><div class="progress-fill" style="width: 4%"></div></div>
+                      <span>4%</span>
+                    </div>
+                    <div class="bar-row">
+                      <span>2 Star</span>
+                      <div class="progress-track"><div class="progress-fill" style="width: 1%"></div></div>
+                      <span>1%</span>
+                    </div>
+                    <div class="bar-row">
+                      <span>1 Star</span>
+                      <div class="progress-track"><div class="progress-fill" style="width: 1%"></div></div>
+                      <span>1%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Reviews Feed -->
+                <div class="reviews-feed-column">
+                  <div class="reviews-list" id="detailReviewsList">
+                    <!-- Populated dynamically via script.js -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="section related-products-section">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <div class="section-badge">YOU MIGHT ALSO LIKE</div>
+            <h2 class="section-title">Similar Curated Items</h2>
+          </div>
+          <a href="products.html" class="btn btn-outline btn-sm">Explore More</a>
+        </div>
+        <div class="product-grid" id="relatedProductsGrid">
+          <!-- Populated in script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Comprehensive Footer -->
+  <footer class="footer-wrapper">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <a href="index.html" class="brand-logo footer-logo">
+            <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+            <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+          </a>
+          <p class="footer-bio">The modern multi-vendor marketplace connecting passionate independent merchants with conscious shoppers worldwide.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Marketplace</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="vendors.html">Vendor Directory</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Seller Hub</h4>
+          <ul class="footer-links">
+            <li><a href="register.html?role=seller">Become a Seller</a></li>
+            <li><a href="seller-dashboard.html">Seller Dashboard</a></li>
+            <li><a href="seller-products.html">Manage Products</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">&copy; 2026 Ghost Customer Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

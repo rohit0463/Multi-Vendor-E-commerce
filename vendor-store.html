@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Storefront | Ghost Customer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <aside class="announcement-bar">
+    <div class="container announcement-inner">
+      <span><i class="fa-solid fa-store text-accent"></i> Official Brand Storefront • Direct Warranty & Customer Service</span>
+      <div class="announcement-links">
+        <span><i class="fa-solid fa-truck-fast"></i> Ships within 24 Hours</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar-wrapper sticky-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+        <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+      </a>
+
+      <div class="nav-search-bar">
+        <form id="navSearchForm" action="products.html" method="GET">
+          <div class="search-input-group">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="globalSearchInput" name="search" placeholder="Search this store or marketplace..." autocomplete="off">
+            <button type="submit" class="search-btn" aria-label="Submit search"><span>Search</span></button>
+          </div>
+        </form>
+        <div id="searchSuggestions" class="search-dropdown hidden"></div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="vendors.html" class="nav-link active">Vendors</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="products.html?wishlist=true" class="nav-action-btn" title="Wishlist" aria-label="View wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-badge wishlist-count">0</span>
+        </a>
+        <a href="cart.html" class="nav-action-btn cart-btn-badge" title="Cart" aria-label="View shopping cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-badge cart-count" id="navCartCount">0</span>
+        </a>
+        <div class="auth-action-box" id="authNavContainer">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
+        <a href="register.html?role=seller" class="btn btn-seller btn-sm">
+          <i class="fa-solid fa-store"></i>
+          <span>Become a Seller</span>
+        </a>
+        <button class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+        <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+      </a>
+      <button class="drawer-close" id="drawerClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body">
+      <ul class="drawer-links">
+        <li><a href="index.html" class="drawer-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="products.html" class="drawer-link"><i class="fa-solid fa-boxes-stacked"></i> All Products</a></li>
+        <li><a href="vendors.html" class="drawer-link active"><i class="fa-solid fa-shop"></i> Vendor Directory</a></li>
+        <li><a href="cart.html" class="drawer-link"><i class="fa-solid fa-cart-shopping"></i> Shopping Cart (<span class="cart-count">0</span>)</a></li>
+        <li><a href="login.html" class="drawer-link"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</a></li>
+        <li><a href="seller-dashboard.html" class="drawer-link"><i class="fa-solid fa-chart-line"></i> Seller Dashboard</a></li>
+      </ul>
+      <div class="drawer-cta">
+        <a href="register.html?role=seller" class="btn btn-primary btn-block"><i class="fa-solid fa-store"></i> Become a Seller</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="vendor-store-page">
+    <!-- Breadcrumbs -->
+    <div class="page-breadcrumbs-section">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right separator"></i>
+          <a href="vendors.html">Vendors</a>
+          <i class="fa-solid fa-chevron-right separator"></i>
+          <span class="current" id="storeBreadcrumbName">TechNova Store</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Vendor Banner & Header Card -->
+    <section class="vendor-hero-section">
+      <div class="container">
+        <div class="vendor-store-banner-wrapper">
+          <img id="vendorBannerImg" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1600&auto=format&fit=crop&q=80" alt="Vendor Store Banner" class="vendor-banner-img">
+          <div class="vendor-banner-overlay"></div>
+        </div>
+
+        <div class="vendor-profile-card">
+          <div class="vendor-profile-left">
+            <div class="vendor-avatar-badge-wrap">
+              <img id="vendorLogoImg" src="https://images.unsplash.com/photo-1534972195531-a756b1126f24?w=200&auto=format&fit=crop&q=80" alt="Vendor Logo" class="vendor-store-logo">
+              <span class="vendor-badge-verified" title="Verified Merchant"><i class="fa-solid fa-circle-check"></i></span>
+            </div>
+            <div class="vendor-title-details">
+              <div class="vendor-name-row">
+                <h1 class="vendor-store-title" id="vendorStoreTitle">TechNova Store</h1>
+                <span class="vendor-category-tag" id="vendorCategoryTag">Electronics & Smart Gadgets</span>
+              </div>
+              <p class="vendor-store-desc" id="vendorStoreDesc">
+                Innovating high-performance electronics, tactile mechanical keyboards, and precision audio gear crafted for creators and power users.
+              </p>
+              <div class="vendor-meta-pills">
+                <span><i class="fa-solid fa-star text-warning"></i> <strong id="vendorStoreRating">4.9</strong> (1,840 reviews)</span>
+                <span><i class="fa-solid fa-user-group"></i> <strong id="vendorFollowersCount">24.5k</strong> followers</span>
+                <span><i class="fa-solid fa-box-check"></i> <strong id="vendorSoldCount">48,000+</strong> sold</span>
+                <span><i class="fa-solid fa-location-dot"></i> <span id="vendorLocation">Bangalore, India</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vendor-profile-right">
+            <button class="btn btn-outline" id="btnFollowVendor">
+              <i class="fa-solid fa-plus"></i> <span>Follow Store</span>
+            </button>
+            <button class="btn btn-primary" id="btnContactVendor">
+              <i class="fa-regular fa-envelope"></i> Contact Seller
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store Navigation Tabs & Products Section -->
+    <section class="section vendor-catalog-section">
+      <div class="container">
+        <!-- Storefront Filter Tabs -->
+        <div class="vendor-tabs-nav">
+          <button class="vendor-tab active" data-tab="all">
+            <i class="fa-solid fa-boxes-stacked"></i> All Products (<span id="storeProductsCount">0</span>)
+          </button>
+          <button class="vendor-tab" data-tab="bestsellers">
+            <i class="fa-solid fa-fire text-accent"></i> Best Sellers
+          </button>
+          <button class="vendor-tab" data-tab="new">
+            <i class="fa-solid fa-sparkles text-accent"></i> New Arrivals
+          </button>
+        </div>
+
+        <!-- Vendor Products Grid Populated via JS -->
+        <div class="product-grid" id="vendorProductsGrid">
+          <!-- Populated in script.js -->
+        </div>
+
+        <!-- Store Guarantee Box -->
+        <div class="store-assurance-card">
+          <div class="assurance-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+              <strong>Original Manufacturer Stock</strong>
+              <p>Every product is certified 100% genuine directly from the brand factory.</p>
+            </div>
+          </div>
+          <div class="assurance-item">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+            <div>
+              <strong>Rapid Dispatch Guarantee</strong>
+              <p>Orders leave the regional fulfillment hub within 24 hours.</p>
+            </div>
+          </div>
+          <div class="assurance-item">
+            <i class="fa-solid fa-comments"></i>
+            <div>
+              <strong>Dedicated Brand Support</strong>
+              <p>Direct priority technical assistance via Ghost Customer seller chat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact Seller Modal Dialog -->
+  <div class="modal-backdrop hidden" id="contactSellerModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-regular fa-paper-plane"></i> Contact Store Owner</h3>
+        <button class="modal-close" id="closeContactModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="contactSellerForm" onsubmit="event.preventDefault(); window.ghostApp.submitSellerContact();">
+        <div class="modal-body">
+          <p class="modal-subtitle">Have a question about an item, custom bulk inquiry, or warranty coverage?</p>
+          <div class="form-group">
+            <label for="contactSenderName">Your Full Name</label>
+            <input type="text" id="contactSenderName" required placeholder="e.g. Alex Rivera">
+          </div>
+          <div class="form-group">
+            <label for="contactSenderEmail">Your Email</label>
+            <input type="email" id="contactSenderEmail" required placeholder="name@domain.com">
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Subject</label>
+            <select id="contactSubject">
+              <option value="product_question">Product Specifications / Compatibility</option>
+              <option value="shipping_inquiry">Shipping / Bulk Order Request</option>
+              <option value="warranty_support">Warranty & Post-Purchase Support</option>
+              <option value="other">Other Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" rows="4" required placeholder="Type your message for the store representative..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelContactBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Comprehensive Footer -->
+  <footer class="footer-wrapper">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <a href="index.html" class="brand-logo footer-logo">
+            <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+            <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+          </a>
+          <p class="footer-bio">The modern multi-vendor marketplace connecting passionate independent merchants with conscious shoppers worldwide.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Marketplace</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="vendors.html">Vendor Directory</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Seller Hub</h4>
+          <ul class="footer-links">
+            <li><a href="register.html?role=seller">Become a Seller</a></li>
+            <li><a href="seller-dashboard.html">Seller Dashboard</a></li>
+            <li><a href="seller-products.html">Manage Products</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Returns & Refund Policy</a></li>
+            <li><a href="#">GhostShield Protection</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">&copy; 2026 Ghost Customer Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+  <script src="js/ai-assistant.js"></script>
+</body>
+</html>

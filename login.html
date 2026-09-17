@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Ghost Customer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+  <!-- Top Navigation for Auth -->
+  <header class="auth-header">
+    <div class="container auth-header-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+        <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+      </a>
+      <div class="auth-header-right">
+        <span>Need an account?</span>
+        <a href="register.html" class="btn btn-outline btn-sm">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Auth Card Centerpiece -->
+  <main class="auth-main-wrapper">
+    <div class="auth-card-container">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <div class="auth-badge"><i class="fa-solid fa-lock"></i> SECURE PORTAL ACCESS</div>
+          <h1 class="auth-title">Welcome Back</h1>
+          <p class="auth-subtitle">Log in to manage orders, track deliveries, or access your seller dashboard.</p>
+        </div>
+
+        <!-- 1-Click Quick Demo Login Shortcuts -->
+        <div class="demo-fill-box">
+          <span class="demo-fill-title"><i class="fa-solid fa-wand-magic-sparkles text-accent"></i> 1-Click Demo Logins:</span>
+          <div class="demo-buttons-row">
+            <button type="button" class="btn-demo-pill" id="demoCustomerBtn">
+              <i class="fa-solid fa-user"></i> Customer Demo
+            </button>
+            <button type="button" class="btn-demo-pill" id="demoSellerBtn">
+              <i class="fa-solid fa-store"></i> Seller Hub Demo
+            </button>
+          </div>
+        </div>
+
+        <form id="loginForm" onsubmit="event.preventDefault(); window.ghostApp.handleLogin();">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="input-with-icon">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="loginEmail" required placeholder="name@domain.com" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-with-link">
+              <label for="loginPassword">Password</label>
+              <a href="#" class="forgot-link" onclick="event.preventDefault(); window.ghostApp.showToast('Password reset link sent to registered email.', 'info');">Forgot password?</a>
+            </div>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
+              <button type="button" class="password-toggle-btn" id="togglePasswordBtn" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-row-checkbox">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="rememberMeCheckbox" checked>
+              <span class="checkmark"></span>
+              <span class="label-text">Remember me on this device</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="btnLoginSubmit">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In to Account
+          </button>
+        </form>
+
+        <div class="auth-divider">
+          <span>OR CONTINUE WITH</span>
+        </div>
+
+        <div class="social-login-grid">
+          <button type="button" class="btn btn-social" onclick="window.ghostApp.socialLoginMock('Google');">
+            <i class="fa-brands fa-google text-danger"></i> Google
+          </button>
+          <button type="button" class="btn btn-social" onclick="window.ghostApp.socialLoginMock('GitHub');">
+            <i class="fa-brands fa-github"></i> GitHub
+          </button>
+        </div>
+
+        <div class="auth-card-footer">
+          <p>Don't have an account yet? <a href="register.html" class="text-accent font-weight-bold">Create Account</a></p>
+          <p class="seller-callout">Want to sell your products? <a href="register.html?role=seller">Apply as a Merchant</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

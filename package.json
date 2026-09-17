@@ -1,0 +1,10 @@
+{
+  "name": "ghost-customer",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix react-app run dev",
+    "build": "npm --prefix react-app run build",
+    "start": "npm --prefix react-app run dev"
+  }
+}

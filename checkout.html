@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Checkout | Ghost Customer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Checkout Simple Header -->
+  <header class="checkout-header">
+    <div class="container checkout-header-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+        <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+      </a>
+      <div class="checkout-steps-badge">
+        <span><i class="fa-solid fa-shield-halved text-accent"></i> 100% Secure Checkout</span>
+      </div>
+      <a href="cart.html" class="btn btn-outline btn-sm">
+        <i class="fa-solid fa-cart-shopping"></i> Back to Cart
+      </a>
+    </div>
+  </header>
+
+  <main class="checkout-page-wrapper">
+    <div class="container">
+      <div class="checkout-layout">
+        <!-- Left: Form Sections -->
+        <div class="checkout-form-column">
+          <form id="checkoutForm" onsubmit="event.preventDefault(); window.ghostApp.handlePlaceOrder();">
+            <!-- Step 1: Customer Information -->
+            <div class="checkout-section-card">
+              <div class="step-badge-header">
+                <span class="step-num">1</span>
+                <div>
+                  <h3 class="step-title">Customer Information</h3>
+                  <p class="step-sub">We'll send order confirmations and tracking links to this address</p>
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="checkoutFullName">Full Name *</label>
+                  <input type="text" id="checkoutFullName" required placeholder="e.g. Rohit Yadav" value="Rohit Yadav">
+                </div>
+                <div class="form-group">
+                  <label for="checkoutEmail">Email Address *</label>
+                  <input type="email" id="checkoutEmail" required placeholder="e.g. rohit@example.com" value="rohit@example.com">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="checkoutPhone">Phone Number *</label>
+                <input type="tel" id="checkoutPhone" required placeholder="e.g. +91 98765 43210" value="+91 98765 43210">
+              </div>
+            </div>
+
+            <!-- Step 2: Delivery Address -->
+            <div class="checkout-section-card">
+              <div class="step-badge-header">
+                <span class="step-num">2</span>
+                <div>
+                  <h3 class="step-title">Delivery Address</h3>
+                  <p class="step-sub">Physical street address for vendor courier dispatch</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="checkoutAddress">Street Address / House / Flat No. *</label>
+                <input type="text" id="checkoutAddress" required placeholder="e.g. Flat 402, Skyline Residency, 12th Main" value="Flat 402, Skyline Residency, 12th Main">
+              </div>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="checkoutCity">City *</label>
+                  <input type="text" id="checkoutCity" required placeholder="e.g. Bangalore" value="Bangalore">
+                </div>
+                <div class="form-group">
+                  <label for="checkoutState">State *</label>
+                  <input type="text" id="checkoutState" required placeholder="e.g. Karnataka" value="Karnataka">
+                </div>
+                <div class="form-group">
+                  <label for="checkoutPincode">PIN Code *</label>
+                  <input type="text" id="checkoutPincode" required maxlength="6" pattern="\d{6}" placeholder="e.g. 560001" value="560001">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Address Type</label>
+                <div class="address-type-selector">
+                  <label class="radio-pill">
+                    <input type="radio" name="addressType" value="Home" checked>
+                    <span><i class="fa-solid fa-house"></i> Home</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="addressType" value="Office">
+                    <span><i class="fa-solid fa-building"></i> Office / Work</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Payment Method -->
+            <div class="checkout-section-card">
+              <div class="step-badge-header">
+                <span class="step-num">3</span>
+                <div>
+                  <h3 class="step-title">Payment Method</h3>
+                  <p class="step-sub">Select your preferred payment gateway (Sandbox/Mock simulation)</p>
+                </div>
+              </div>
+
+              <!-- Payment Method Radios -->
+              <div class="payment-tabs-group">
+                <!-- Option 1: Cards -->
+                <label class="payment-tab-label active" data-target="panelCard">
+                  <input type="radio" name="paymentMethod" value="card" checked>
+                  <div class="payment-tab-content">
+                    <div class="payment-icon"><i class="fa-regular fa-credit-card"></i></div>
+                    <div class="payment-text">
+                      <strong>Credit / Debit Card</strong>
+                      <span>Visa, Mastercard, RuPay, Amex</span>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Option 2: UPI -->
+                <label class="payment-tab-label" data-target="panelUPI">
+                  <input type="radio" name="paymentMethod" value="upi">
+                  <div class="payment-tab-content">
+                    <div class="payment-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <div class="payment-text">
+                      <strong>Instant UPI / QR</strong>
+                      <span>Google Pay, PhonePe, Paytm, BHIM</span>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Option 3: COD -->
+                <label class="payment-tab-label" data-target="panelCOD">
+                  <input type="radio" name="paymentMethod" value="cod">
+                  <div class="payment-tab-content">
+                    <div class="payment-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                    <div class="payment-text">
+                      <strong>Cash on Delivery (COD)</strong>
+                      <span>Pay in cash or UPI upon delivery</span>
+                    </div>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Sub-panel: Card Details -->
+              <div class="payment-panel-detail active" id="panelCard">
+                <div class="form-group">
+                  <label for="cardholderName">Cardholder Name</label>
+                  <input type="text" id="cardholderName" placeholder="Full name on card" value="Rohit Yadav">
+                </div>
+                <div class="form-group">
+                  <label for="cardNumber">Card Number</label>
+                  <div class="input-with-icon">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <input type="text" id="cardNumber" placeholder="4242 •••• •••• 4242" maxlength="19" value="4242 4242 4242 4242">
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="cardExpiry">Expiry Date</label>
+                    <input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="5" value="12/28">
+                  </div>
+                  <div class="form-group">
+                    <label for="cardCVV">CVV / CVC</label>
+                    <input type="password" id="cardCVV" placeholder="•••" maxlength="3" value="888">
+                  </div>
+                </div>
+                <p class="panel-security-note"><i class="fa-solid fa-shield-halved"></i> Simulated sandbox test data. No actual charge will occur.</p>
+              </div>
+
+              <!-- Sub-panel: UPI Details -->
+              <div class="payment-panel-detail hidden" id="panelUPI">
+                <div class="upi-box">
+                  <div class="upi-qr-mock">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>Scan with Any UPI App</span>
+                  </div>
+                  <div class="upi-input-divider"><span>OR ENTER VPA / UPI ID</span></div>
+                  <div class="form-group">
+                    <label for="upiIdInput">Virtual Payment Address (VPA)</label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-at"></i>
+                      <input type="text" id="upiIdInput" placeholder="username@okhdfcbank" value="rohit@upi">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-panel: COD Details -->
+              <div class="payment-panel-detail hidden" id="panelCOD">
+                <div class="cod-alert-box">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <div>
+                    <strong>Pay at your doorstep</strong>
+                    <p>Please keep exact change ready or pay via UPI QR to the delivery agent. A nominal ₹40 handling charge may apply to certain pin codes.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Order Action -->
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="btnPlaceOrder">
+              <i class="fa-solid fa-lock"></i> Place Order Now (<span id="btnTotalText">₹0</span>)
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Sticky Order Summary Preview -->
+        <div class="checkout-summary-column">
+          <div class="summary-card">
+            <h3 class="summary-title"><i class="fa-solid fa-bag-shopping"></i> Review Your Order</h3>
+
+            <!-- Mini Cart Items List -->
+            <div class="checkout-items-list" id="checkoutItemsList">
+              <!-- Dynamically populated via script.js -->
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="summary-breakdown">
+              <div class="summary-row">
+                <span class="row-label">Subtotal</span>
+                <span class="row-value" id="checkoutSubtotal">₹0</span>
+              </div>
+              <div class="summary-row">
+                <span class="row-label">Discount Applied</span>
+                <span class="row-value text-success" id="checkoutDiscount">- ₹0</span>
+              </div>
+              <div class="summary-row">
+                <span class="row-label">Shipping</span>
+                <span class="row-value" id="checkoutShipping">₹0</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-row total-row">
+                <span class="row-label">Total to Pay</span>
+                <span class="row-value total-figure" id="checkoutGrandTotal">₹0</span>
+              </div>
+            </div>
+
+            <div class="checkout-security-card">
+              <i class="fa-solid fa-shield-check text-accent"></i>
+              <div>
+                <strong>GhostShield Protection Guaranteed</strong>
+                <p>100% money-back guarantee if the item is damaged, defective, or not as described.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Order Confirmation Success Modal -->
+  <div class="modal-backdrop hidden" id="orderSuccessModal">
+    <div class="modal-dialog modal-dialog-lg text-center">
+      <div class="success-animation-wrap">
+        <div class="checkmark-circle">
+          <i class="fa-solid fa-check"></i>
+        </div>
+      </div>
+      <h2 class="modal-title mb-1">Order Placed Successfully!</h2>
+      <p class="modal-subtitle">Thank you for ordering with Ghost Customer. The vendor has been notified to fulfill your dispatch.</p>
+
+      <div class="order-receipt-box">
+        <div class="receipt-row">
+          <span>Order Reference:</span>
+          <strong id="receiptOrderId">#GC-89412</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Customer:</span>
+          <span id="receiptCustomer">Rohit Yadav</span>
+        </div>
+        <div class="receipt-row">
+          <span>Payment Status:</span>
+          <span class="badge-status delivered" id="receiptPayment">Confirmed</span>
+        </div>
+        <div class="receipt-row">
+          <span>Total Paid:</span>
+          <strong class="text-accent" id="receiptAmount">₹0</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Estimated Delivery:</span>
+          <span id="receiptDeliveryDate">Within 2 business days</span>
+        </div>
+      </div>
+
+      <div class="modal-actions-centered">
+        <a href="seller-orders.html" class="btn btn-outline">
+          <i class="fa-solid fa-boxes-packing"></i> View in Orders Hub
+        </a>
+        <a href="products.html" class="btn btn-primary">
+          <i class="fa-solid fa-bag-shopping"></i> Continue Shopping
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="js/payment-gateway.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

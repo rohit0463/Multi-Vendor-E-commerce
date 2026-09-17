@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Products | Ghost Customer Seller Hub</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-logo">
+          <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+          <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">SellerHub</span></div>
+        </a>
+        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Toggle Sidebar"><i class="fa-solid fa-chevron-left"></i></button>
+      </div>
+
+      <div class="sidebar-vendor-badge">
+        <div class="vendor-mini-avatar" id="dashSidebarAvatar">TN</div>
+        <div class="vendor-mini-info">
+          <strong id="dashSidebarStoreName">TechNova Store</strong>
+          <span class="badge-status-online"><i class="fa-solid fa-circle"></i> Live Store</span>
+        </div>
+      </div>
+
+      <nav class="dashboard-nav">
+        <div class="nav-section-title">MANAGEMENT</div>
+        <ul class="dash-nav-links">
+          <li><a href="seller-dashboard.html" class="dash-nav-link"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a></li>
+          <li><a href="seller-products.html" class="dash-nav-link active"><i class="fa-solid fa-boxes-stacked"></i><span>Products</span><span class="dash-nav-badge" id="dashSidebarProductCount">21</span></a></li>
+          <li><a href="seller-orders.html" class="dash-nav-link"><i class="fa-solid fa-dolly"></i><span>Orders</span><span class="dash-nav-badge warning" id="dashSidebarPendingCount">4</span></a></li>
+          <li><a href="#" class="dash-nav-link" onclick="event.preventDefault(); window.ghostApp.showToast('Customer management module coming soon.', 'info');"><i class="fa-solid fa-users"></i><span>Customers</span></a></li>
+        </ul>
+
+        <div class="nav-section-title">STORE SETTINGS</div>
+        <ul class="dash-nav-links">
+          <li><a href="seller-profile.html" class="dash-nav-link"><i class="fa-solid fa-store"></i><span>Store Profile</span></a></li>
+          <li><a href="vendor-store.html?vendor=v1" target="_blank" class="dash-nav-link store-preview-link"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>View Live Store</span></a></li>
+          <li><a href="index.html" class="dash-nav-link"><i class="fa-solid fa-bag-shopping"></i><span>Buyer Marketplace</span></a></li>
+          <li><a href="login.html" class="dash-nav-link text-danger" onclick="window.ghostApp.handleLogout(event);"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="sidebar-mobile-overlay" id="sidebarMobileOverlay"></div>
+
+    <!-- Main Content Area -->
+    <div class="dashboard-main-area">
+      <!-- Topbar -->
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button class="topbar-menu-toggle" id="dashMobileToggle" aria-label="Open Sidebar"><i class="fa-solid fa-bars"></i></button>
+          <div class="topbar-greeting">
+            <h2>Product Catalog & Inventory</h2>
+            <span class="current-date-text">Manage stock levels, edit prices, and list new SKUs</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary" id="btnOpenAddProductModal">
+            <i class="fa-solid fa-plus"></i> Add New Product
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Section -->
+      <main class="dashboard-content">
+        <!-- Filter Toolbar -->
+        <div class="inventory-toolbar-card">
+          <div class="inventory-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="sellerProductSearchInput" placeholder="Search by title, category, or SKU...">
+          </div>
+          <div class="inventory-filters-row">
+            <select id="sellerCategoryFilter" class="custom-select">
+              <option value="all">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Home & Living">Home & Living</option>
+              <option value="Beauty">Beauty</option>
+              <option value="Sports">Sports</option>
+              <option value="Books">Books</option>
+              <option value="Grocery">Grocery</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+            <select id="sellerStockFilter" class="custom-select">
+              <option value="all">All Stock Statuses</option>
+              <option value="in_stock">In Stock (&gt;5)</option>
+              <option value="low_stock">Low Stock (&le;5)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Table Card -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div>
+              <h3 class="dash-card-title"><i class="fa-solid fa-box-archive"></i> Listed Products</h3>
+              <p class="dash-card-sub">Showing <strong id="sellerProductsCountDisplay">0</strong> items in your merchant inventory</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="dash-table product-inventory-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Sales</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="sellerProductsTableBody">
+                <!-- Dynamically populated via script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal-backdrop hidden" id="productModal">
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="productModalTitle"><i class="fa-solid fa-box-open"></i> Add New Product</h3>
+        <button class="modal-close" id="closeProductModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="productForm" onsubmit="event.preventDefault(); window.ghostApp.saveSellerProduct();">
+        <input type="hidden" id="modalProductId">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="modalProdName">Product Name *</label>
+              <input type="text" id="modalProdName" required placeholder="e.g. Apex Ultra ANC Headphones">
+            </div>
+            <div class="form-group">
+              <label for="modalProdCategory">Category *</label>
+              <select id="modalProdCategory" required class="custom-select">
+                <option value="Electronics">Electronics</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Home & Living">Home & Living</option>
+                <option value="Beauty">Beauty</option>
+                <option value="Sports">Sports</option>
+                <option value="Books">Books</option>
+                <option value="Grocery">Grocery</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="modalProdPrice">Selling Price (₹) *</label>
+              <input type="number" id="modalProdPrice" required min="1" placeholder="e.g. 2499">
+            </div>
+            <div class="form-group">
+              <label for="modalProdOriginalPrice">Original Price (₹)</label>
+              <input type="number" id="modalProdOriginalPrice" min="1" placeholder="e.g. 3499">
+            </div>
+            <div class="form-group">
+              <label for="modalProdStock">Available Stock Units *</label>
+              <input type="number" id="modalProdStock" required min="0" placeholder="e.g. 25">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modalProdImage">Image URL *</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-image"></i>
+              <input type="url" id="modalProdImage" required placeholder="https://images.unsplash.com/...">
+            </div>
+            <div class="image-preview-box mt-1">
+              <img id="modalImagePreview" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&auto=format&fit=crop&q=80" alt="Preview" class="thumb-preview">
+              <span class="preview-hint">Image preview updates automatically</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modalProdDescription">Product Description *</label>
+            <textarea id="modalProdDescription" rows="3" required placeholder="Describe product craftsmanship, specifications, and warranty details..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="modalProdSpecs">Specifications (comma separated)</label>
+            <input type="text" id="modalProdSpecs" placeholder="e.g. Bluetooth 5.3, 40h Battery, USB-C Fast Charging">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelProductModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveProductModal"><i class="fa-solid fa-floppy-disk"></i> Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

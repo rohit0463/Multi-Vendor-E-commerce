@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Profile & Branding | Ghost Customer Seller Hub</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-logo">
+          <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+          <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">SellerHub</span></div>
+        </a>
+        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Toggle Sidebar"><i class="fa-solid fa-chevron-left"></i></button>
+      </div>
+
+      <div class="sidebar-vendor-badge">
+        <div class="vendor-mini-avatar" id="dashSidebarAvatar">TN</div>
+        <div class="vendor-mini-info">
+          <strong id="dashSidebarStoreName">TechNova Store</strong>
+          <span class="badge-status-online"><i class="fa-solid fa-circle"></i> Live Store</span>
+        </div>
+      </div>
+
+      <nav class="dashboard-nav">
+        <div class="nav-section-title">MANAGEMENT</div>
+        <ul class="dash-nav-links">
+          <li><a href="seller-dashboard.html" class="dash-nav-link"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a></li>
+          <li><a href="seller-products.html" class="dash-nav-link"><i class="fa-solid fa-boxes-stacked"></i><span>Products</span><span class="dash-nav-badge" id="dashSidebarProductCount">21</span></a></li>
+          <li><a href="seller-orders.html" class="dash-nav-link"><i class="fa-solid fa-dolly"></i><span>Orders</span><span class="dash-nav-badge warning" id="dashSidebarPendingCount">4</span></a></li>
+          <li><a href="#" class="dash-nav-link" onclick="event.preventDefault(); window.ghostApp.showToast('Customer management module coming soon.', 'info');"><i class="fa-solid fa-users"></i><span>Customers</span></a></li>
+        </ul>
+
+        <div class="nav-section-title">STORE SETTINGS</div>
+        <ul class="dash-nav-links">
+          <li><a href="seller-profile.html" class="dash-nav-link active"><i class="fa-solid fa-store"></i><span>Store Profile</span></a></li>
+          <li><a href="vendor-store.html?vendor=v1" target="_blank" class="dash-nav-link store-preview-link"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>View Live Store</span></a></li>
+          <li><a href="index.html" class="dash-nav-link"><i class="fa-solid fa-bag-shopping"></i><span>Buyer Marketplace</span></a></li>
+          <li><a href="login.html" class="dash-nav-link text-danger" onclick="window.ghostApp.handleLogout(event);"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="sidebar-mobile-overlay" id="sidebarMobileOverlay"></div>
+
+    <!-- Main Content Area -->
+    <div class="dashboard-main-area">
+      <!-- Topbar -->
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button class="topbar-menu-toggle" id="dashMobileToggle" aria-label="Open Sidebar"><i class="fa-solid fa-bars"></i></button>
+          <div class="topbar-greeting">
+            <h2>Store Branding & Profile</h2>
+            <span class="current-date-text">Customize how your storefront appears to shoppers across Ghost Customer</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="vendor-store.html?vendor=v1" target="_blank" class="btn btn-outline" id="btnTopPreviewStore">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Preview Storefront
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Section -->
+      <main class="dashboard-content">
+        <form id="sellerProfileForm" onsubmit="event.preventDefault(); window.ghostApp.saveSellerProfile();">
+          <!-- Card 1: Visual Branding -->
+          <div class="dash-card mb-2">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title"><i class="fa-solid fa-palette text-accent"></i> Visual Identity</h3>
+              <p class="dash-card-sub">Upload high-resolution assets to build credibility with marketplace buyers</p>
+            </div>
+            <div class="profile-visuals-grid">
+              <!-- Banner Preview & URL -->
+              <div class="form-group banner-preview-group">
+                <label for="profileBannerInput">Storefront Cover Banner URL</label>
+                <div class="banner-preview-box">
+                  <img id="profileBannerImgPreview" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1600&auto=format&fit=crop&q=80" alt="Banner Preview">
+                </div>
+                <input type="url" id="profileBannerInput" value="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1600&auto=format&fit=crop&q=80" placeholder="https://..." class="mt-1">
+              </div>
+
+              <!-- Logo Preview & URL -->
+              <div class="form-group logo-preview-group">
+                <label for="profileLogoInput">Store Avatar / Brand Logo URL</label>
+                <div class="logo-preview-box">
+                  <img id="profileLogoImgPreview" src="https://images.unsplash.com/photo-1534972195531-a756b1126f24?w=200&auto=format&fit=crop&q=80" alt="Logo Preview">
+                </div>
+                <input type="url" id="profileLogoInput" value="https://images.unsplash.com/photo-1534972195531-a756b1126f24?w=200&auto=format&fit=crop&q=80" placeholder="https://..." class="mt-1">
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Core Store Information -->
+          <div class="dash-card mb-2">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title"><i class="fa-solid fa-store text-accent"></i> Business & Store Information</h3>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="profileStoreName">Store Name *</label>
+                <input type="text" id="profileStoreName" required value="TechNova Store">
+              </div>
+              <div class="form-group">
+                <label for="profileCategory">Primary Category *</label>
+                <select id="profileCategory" class="custom-select">
+                  <option value="Electronics" selected>Electronics & Gadgets</option>
+                  <option value="Fashion">Fashion & Apparel</option>
+                  <option value="Home & Living">Home & Living</option>
+                  <option value="Beauty">Beauty & Skincare</option>
+                  <option value="Sports">Sports & Fitness</option>
+                  <option value="Books">Books & Stationery</option>
+                  <option value="Grocery">Grocery</option>
+                  <option value="Accessories">Accessories</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profileTagline">Brand Tagline</label>
+              <input type="text" id="profileTagline" value="Innovating high-performance electronics and audio gear crafted for creators.">
+            </div>
+
+            <div class="form-group">
+              <label for="profileDescription">About Store / Full Bio</label>
+              <textarea id="profileDescription" rows="4">Founded in 2022, TechNova is committed to delivering precision acoustic engineering, tactile computer peripherals, and ergonomic workstation setups. Every unit is manufactured with certified RoHS components and backed by our express warranty.</textarea>
+            </div>
+          </div>
+
+          <!-- Card 3: Contact & Registered Address -->
+          <div class="dash-card mb-2">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title"><i class="fa-solid fa-address-book text-accent"></i> Official Contact & Warehouse Details</h3>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="profileEmail">Merchant Contact Email *</label>
+                <input type="email" id="profileEmail" required value="support@technova.com">
+              </div>
+              <div class="form-group">
+                <label for="profilePhone">Support Phone *</label>
+                <input type="tel" id="profilePhone" required value="+91 80 4912 3456">
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="profileAddress">Registered City / State *</label>
+                <input type="text" id="profileAddress" required value="Bangalore, Karnataka">
+              </div>
+              <div class="form-group">
+                <label for="profileCountry">Country</label>
+                <input type="text" id="profileCountry" value="India" readonly>
+              </div>
+              <div class="form-group">
+                <label for="profileGST">GSTIN / Tax ID</label>
+                <input type="text" id="profileGST" value="29AABCT1332L1Z4" readonly>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Social Handles -->
+          <div class="dash-card mb-2">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title"><i class="fa-solid fa-share-nodes text-accent"></i> Social & Digital Footprint</h3>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="profileTwitter">Twitter / X Handle</label>
+                <div class="input-with-icon">
+                  <i class="fa-brands fa-x-twitter"></i>
+                  <input type="text" id="profileTwitter" value="@technovastore">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="profileInstagram">Instagram Handle</label>
+                <div class="input-with-icon">
+                  <i class="fa-brands fa-instagram"></i>
+                  <input type="text" id="profileInstagram" value="@technova_official">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Save Actions -->
+          <div class="profile-action-bar">
+            <button type="submit" class="btn btn-primary btn-lg" id="btnSaveSellerProfile">
+              <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+            </button>
+            <a href="vendor-store.html?vendor=v1" target="_blank" class="btn btn-outline btn-lg">
+              <i class="fa-solid fa-eye"></i> Preview Storefront
+            </a>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

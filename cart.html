@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | Ghost Customer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <aside class="announcement-bar">
+    <div class="container announcement-inner">
+      <span><i class="fa-solid fa-truck-fast text-accent"></i> Free Shipping on orders over ₹999</span>
+      <div class="announcement-links">
+        <span class="badge-promo">Use Coupon: <strong>GHOST10</strong> for 10% OFF</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar-wrapper sticky-nav">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+        <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+      </a>
+
+      <div class="nav-search-bar">
+        <form id="navSearchForm" action="products.html" method="GET">
+          <div class="search-input-group">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="globalSearchInput" name="search" placeholder="Search 50,000+ products, categories, or brands..." autocomplete="off">
+            <button type="submit" class="search-btn" aria-label="Submit search"><span>Search</span></button>
+          </div>
+        </form>
+        <div id="searchSuggestions" class="search-dropdown hidden"></div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="vendors.html" class="nav-link">Vendors</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="products.html?wishlist=true" class="nav-action-btn" title="Wishlist" aria-label="View wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-badge wishlist-count">0</span>
+        </a>
+        <a href="cart.html" class="nav-action-btn cart-btn-badge active" title="Cart" aria-label="View shopping cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-badge cart-count" id="navCartCount">0</span>
+        </a>
+        <div class="auth-action-box" id="authNavContainer">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
+        <a href="register.html?role=seller" class="btn btn-seller btn-sm">
+          <i class="fa-solid fa-store"></i>
+          <span>Become a Seller</span>
+        </a>
+        <button class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+        <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+      </a>
+      <button class="drawer-close" id="drawerClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body">
+      <ul class="drawer-links">
+        <li><a href="index.html" class="drawer-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="products.html" class="drawer-link"><i class="fa-solid fa-boxes-stacked"></i> All Products</a></li>
+        <li><a href="vendors.html" class="drawer-link"><i class="fa-solid fa-shop"></i> Vendor Directory</a></li>
+        <li><a href="cart.html" class="drawer-link active"><i class="fa-solid fa-cart-shopping"></i> Shopping Cart (<span class="cart-count">0</span>)</a></li>
+        <li><a href="login.html" class="drawer-link"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</a></li>
+        <li><a href="seller-dashboard.html" class="drawer-link"><i class="fa-solid fa-chart-line"></i> Seller Dashboard</a></li>
+      </ul>
+      <div class="drawer-cta">
+        <a href="register.html?role=seller" class="btn btn-primary btn-block"><i class="fa-solid fa-store"></i> Become a Seller</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="cart-page-wrapper">
+    <!-- Breadcrumbs -->
+    <div class="page-breadcrumbs-section">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right separator"></i>
+          <span class="current">Shopping Cart</span>
+        </nav>
+        <div class="catalog-header-row">
+          <div>
+            <h1 class="page-title">Your Shopping Cart</h1>
+            <p class="page-subtitle">Review selected items, apply vendor coupons, and prepare for fast checkout.</p>
+          </div>
+          <div class="catalog-stats-badge">
+            <i class="fa-solid fa-box-open text-accent"></i> <span id="cartHeaderItemsCount">0 Items</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Cart Content -->
+    <section class="section cart-content-section">
+      <div class="container">
+        <!-- Cart Layout with Items & Summary -->
+        <div class="cart-grid-layout" id="cartActiveLayout">
+          <!-- Left Column: Items Table -->
+          <div class="cart-items-column">
+            <div class="cart-table-card">
+              <div class="cart-table-header">
+                <span>Product</span>
+                <span>Unit Price</span>
+                <span>Quantity</span>
+                <span>Subtotal</span>
+                <span>Action</span>
+              </div>
+              <div class="cart-items-body" id="cartItemsContainer">
+                <!-- Injected via script.js -->
+              </div>
+            </div>
+
+            <!-- Cart Table Footer Controls -->
+            <div class="cart-bottom-actions">
+              <a href="products.html" class="btn btn-outline">
+                <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+              </a>
+              <button type="button" class="btn btn-ghost text-danger" id="btnClearCart">
+                <i class="fa-regular fa-trash-can"></i> Clear Shopping Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Order Summary & Coupon -->
+          <div class="cart-summary-column">
+            <div class="summary-card">
+              <h3 class="summary-title"><i class="fa-solid fa-receipt"></i> Order Summary</h3>
+
+              <!-- Promo Code Input -->
+              <div class="coupon-box">
+                <label for="cartCouponInput">Have a Promo Code?</label>
+                <div class="coupon-input-group">
+                  <input type="text" id="cartCouponInput" placeholder="Try: GHOST10" uppercase>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnApplyCoupon">Apply</button>
+                </div>
+                <div class="coupon-feedback-msg hidden" id="couponFeedbackMsg"></div>
+              </div>
+
+              <!-- Price Breakdown List -->
+              <div class="summary-breakdown">
+                <div class="summary-row">
+                  <span class="row-label">Items Subtotal</span>
+                  <span class="row-value" id="summarySubtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                  <span class="row-label">Promotional Discount</span>
+                  <span class="row-value text-success" id="summaryDiscount">- ₹0</span>
+                </div>
+                <div class="summary-row">
+                  <span class="row-label">Estimated Delivery</span>
+                  <span class="row-value" id="summaryShipping">₹0</span>
+                </div>
+                <div class="summary-row">
+                  <span class="row-label">Taxes & GST (Included)</span>
+                  <span class="row-value" id="summaryTax">₹0</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row total-row">
+                  <span class="row-label">Order Total</span>
+                  <span class="row-value total-figure" id="summaryGrandTotal">₹0</span>
+                </div>
+              </div>
+
+              <!-- Checkout CTA -->
+              <a href="checkout.html" class="btn btn-primary btn-lg btn-block" id="btnProceedCheckout">
+                Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+              </a>
+
+              <!-- Trust Checklist -->
+              <div class="summary-trust-points">
+                <div class="trust-point"><i class="fa-solid fa-lock text-accent"></i> 256-Bit Bank Grade SSL Encryption</div>
+                <div class="trust-point"><i class="fa-solid fa-rotate-left text-accent"></i> 7 Days Hassle-Free Return Policy</div>
+                <div class="trust-point"><i class="fa-solid fa-shield-check text-accent"></i> Direct Vendor Verified Dispatch</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty Cart State Container (Hidden when cart has items) -->
+        <div class="empty-cart-card hidden" id="emptyCartView">
+          <div class="empty-cart-illustration">
+            <i class="fa-solid fa-ghost"></i>
+          </div>
+          <h2>Your Ghost Cart is Empty</h2>
+          <p>Looks like you haven't added any products to your cart yet. Explore thousands of unique creations from verified sellers.</p>
+          <a href="products.html" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-bag-shopping"></i> Start Shopping Now
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Comprehensive Footer -->
+  <footer class="footer-wrapper">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <a href="index.html" class="brand-logo footer-logo">
+            <div class="logo-icon"><i class="fa-solid fa-ghost"></i></div>
+            <div class="logo-text"><span class="logo-ghost">Ghost</span><span class="logo-customer">Customer</span></div>
+          </a>
+          <p class="footer-bio">The modern multi-vendor marketplace connecting passionate independent merchants with conscious shoppers worldwide.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Marketplace</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="vendors.html">Vendor Directory</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Seller Hub</h4>
+          <ul class="footer-links">
+            <li><a href="register.html?role=seller">Become a Seller</a></li>
+            <li><a href="seller-dashboard.html">Seller Dashboard</a></li>
+            <li><a href="seller-products.html">Manage Products</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Delivery Timelines</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">&copy; 2026 Ghost Customer Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
